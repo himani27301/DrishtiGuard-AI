@@ -8,6 +8,11 @@ An offline-first, safety-aware Edge AI research platform for diabetic retinopath
 
 > Research prototype only. Not a medical device. No clinical clearance or validated diagnostic claims.
 
+![DrishtiGuard architecture](assets/architecture.svg)
+
+## Clinical motivation
+Rural screening programs face specialist shortages, inconsistent connectivity and incomplete referral follow-through. DrishtiGuard proposes a workflow that connects screening to documented clinical review rather than treating a positive AI prediction as the endpoint.
+
 ## Architecture
 ```mermaid
 flowchart TD
@@ -41,3 +46,27 @@ The Python reference prototype provides basic image quality checks, candidate in
 
 ## Safety
 Ungradable, missing or uncertain eyes must not receive negative clearance. Use only synthetic patient data and properly licensed fundus images. Clinical thresholds, optical safety and external device performance require specialist validation.
+
+## Technical implementation
+- **AI:** MobileNetV3Small transfer learning; 224 × 224 RGB input; five-class softmax; representative-dataset INT8 conversion; group-separated evaluation of the exported TFLite model.
+- **Image quality:** preliminary OpenCV field, exposure and Laplacian focus heuristics; retinal identity and clinical gradability are not established.
+- **Safety:** missing, ungradable and uncertain inputs route to review; candidate scores are not calibrated clinical probabilities.
+- **Reference UI:** local Gradio workflow with simulated referral lifecycle and PDF output.
+- **Privacy:** encrypted referral payloads in local SQLite, demo key stored locally; production encryption, role access and secure sync are planned.
+
+## Repository guide
+| Path | Purpose |
+|---|---|
+| `app.py` | Local research screening and referral workflow |
+| `core.py` | Quality, inference and safety rules |
+| `ai/train.py` | Training, INT8 export and evaluation |
+| `ai/eyepacs_manifest.py` | Patient-grouped dataset manifest |
+| `tests/` | Automated software safety and workflow tests |
+| `assets/architecture.svg` | System architecture visual |
+| [Setup](docs/setup.md) | Installation and training commands |
+| [Data provenance](docs/datasets.md) | Dataset and upstream project attribution |
+| [Metrics](docs/model_metrics.md) | Evaluation protocol and targets |
+| [Roadmap](docs/roadmap.md) | Submitted mobile architecture and remaining work |
+
+## Reproducibility
+Run `python -m unittest discover -s tests -v` after dependency installation. Model training produces `models/metrics.json` and a TFLite model. No measured accuracy or mobile latency is claimed in this repository until reproducible evaluation is completed. Third-party weights and datasets are intentionally not redistributed.
