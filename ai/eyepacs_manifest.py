@@ -1,0 +1,2 @@
+import pandas as pd,sys,pathlib
+d=pd.read_csv(sys.argv[1]); root=pathlib.Path(sys.argv[2]); d['patient_id']=d.image.str.replace(r'_(left|right)$','',regex=True); assert (d.patient_id!=d.image).all(); d['path']=d.image.map(lambda x:str(root/(x+'.jpeg'))); d['grade']=d.level; assert d.path.map(lambda x:pathlib.Path(x).is_file()).all(); d[['path','grade','patient_id']].to_csv('manifest.csv',index=False)
