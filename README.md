@@ -1,5 +1,3 @@
-![DrishtiGuard AI banner](assets/banner.svg)
-
 <div align="center">
 
 # DrishtiGuard AI
@@ -17,7 +15,13 @@
 
 </div>
 
-> **Research use only.** This repository is not a validated diagnostic medical device. Candidate predictions must not be used for clinical decisions. All mobile illustrations are concepts, not screenshots of a compiled application.
+> **Research use only.** This repository is not a validated diagnostic medical device. Candidate predictions must not be used for clinical decisions. Clinical photographs below are authentic educational references, not application outputs.
+
+| Normal retina — EDA06 | Background retinopathy — EDA03 |
+|---|---|
+| [![Normal retinal fundus photograph](https://upload.wikimedia.org/wikipedia/commons/3/3d/Fundus_photograph-normal_retina_EDA06.JPG)](https://commons.wikimedia.org/wiki/File:Fundus_photograph-normal_retina_EDA06.JPG) | [![Background retinopathy fundus photograph](https://upload.wikimedia.org/wikipedia/commons/c/cb/Fundus_retinopathy_EDA03.JPG)](https://commons.wikimedia.org/wiki/File:Fundus_retinopathy_EDA03.JPG) |
+
+*Genuine clinical fundus photographs, credited to the National Eye Institute, National Institutes of Health (NEI/NIH), public domain in the United States according to the linked Wikimedia Commons records. These are educational reference photographs, not DrishtiGuard predictions or a validated severity-labelled test set. The two photographs are not a bilateral pair from the same patient.*
 
 ## Executive summary
 
@@ -52,9 +56,7 @@ The submitted proposal cites SMART India (2022): 12.5% DR prevalence and 4.0% vi
 
 ## 2. Product experience
 
-![Proposed Android screens](assets/android-concept.svg)
-
-*Concept wireframes of the intended Flutter Android product. The current executable interface is a local browser-based Python prototype.*
+Actual Android screenshots will be included only after the Flutter application is built and verified. The current executable interface is a local browser-based Python prototype.
 
 | Screen | Intended capability |
 |---|---|
@@ -115,7 +117,7 @@ The quality heuristic resizes the image to 224 × 224, converts it to grayscale 
 
 ### 4. Severity model
 
-![DR severity scale](assets/severity-scale.svg)
+See the genuine clinical reference photographs at the top of this README. Exact severity grades are not assigned to these photographs.
 
 | Grade | Candidate class |
 |---:|---|
@@ -183,7 +185,7 @@ Invalid state transitions are blocked by the reference implementation. The propo
 | Diabetic Retinopathy reference | Optional locally extracted legacy TFLite model | [Upstream project](https://github.com/ArafatRohan93/Diabetic_Retinopathy) |
 | quickD / DR | Comparative mobile and reporting workflow reference | [Upstream project](https://github.com/muhdlaziem/DR) |
 
-No restricted dataset images, real patient data or third-party pretrained weights are redistributed here. Check applicable licenses, competition terms and attribution requirements before downloading or reusing assets. Repository illustrations are original schematic graphics and do not depict actual patients.
+No restricted dataset images, real patient data or third-party pretrained weights are redistributed here. Check applicable licenses, competition terms and attribution requirements before downloading or reusing assets. The embedded NEI/NIH photographs are external public-domain educational references with source attribution; technical architecture diagrams are schematic.
 
 ## Evaluation and metrics
 
@@ -296,7 +298,7 @@ The test source covers rejection of dark and bright images, missing-eye handling
 | Python screening and referral reference | Source published |
 | Basic quality checks and conservative safety logic | Source published |
 | Training, quantization and evaluation | Source published; training pending |
-| Android design | Concept illustrations published |
+| Android design | Proposed workflow documented |
 | Flutter Android client and installable APK | Pending |
 | Validated model weights and clinical metrics | Pending |
 | EyeQ quality classifier and calibration | Pending |
